@@ -4,6 +4,14 @@ AudioScope is a real-time network audio analyzer for RTP streams. It captures pa
 
 ![Annotated anomaly timeline](docs/timeline.png)
 
+## Live dashboard
+
+The FTXUI dashboard presents per-stream packet rate, bitrate, loss, burst length, RFC 3550 jitter,
+one-way-delay deviation, receiver buffer health, and compact 60-second histories in one terminal
+view.
+
+![AudioScope live terminal dashboard](docs/tui-dashboard.png)
+
 ## Requirements
 
 - macOS or Linux with libpcap
