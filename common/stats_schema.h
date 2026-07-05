@@ -1,7 +1,6 @@
 // This module names every field in the shared SyncStream telemetry contract.
 // Producers and AudioScope consumers use these constants to avoid schema
-// spelling drift. The values match P1 section 10 and describe version 1
-// receiver reports.
+// spelling drift. The values describe version 1 receiver reports.
 #ifndef SYNCSTREAM_COMMON_STATS_SCHEMA_H_
 #define SYNCSTREAM_COMMON_STATS_SCHEMA_H_
 
