@@ -49,6 +49,25 @@ audioscope report session.jsonl -o report/
 
 This writes `report.html` — a self-contained page with the annotated anomaly timeline above, per-stream metric ranges, a summary table (total loss, jitter P50/P95/P99, mean time between underruns), a burst-length histogram, and the anomaly list with probable causes — plus `timeline.png` for embedding elsewhere.
 
+## Try it without a network
+
+`samples/session.jsonl` is a synthetic 60-second session with three receivers, periodic loss on one of them, and a correlated loss-burst → underrun anomaly pair. It renders the report shown at the top of this page:
+
+```sh
+build/audioscope report samples/session.jsonl -o /tmp/audioscope-report
+open /tmp/audioscope-report/report.html
+```
+
+To exercise the full capture path instead, synthesize an RTP capture with known loss, reordering, and jitter, replay it through the analyzer, and report on the result — no privileges or live traffic required:
+
+```sh
+python3 tools/make_test_pcap.py /tmp/demo.pcap --packets 1000 --seed 7
+build/audioscope live -r /tmp/demo.pcap -o /tmp/session.jsonl
+build/audioscope report /tmp/session.jsonl -o /tmp/demo-report
+```
+
+Replay opens the same dashboard as live capture; add `--no-tui` to run headless.
+
 ## Build and test
 
 ```sh
