@@ -1,0 +1,3 @@
+# Python dependencies for `audioscope report`.
+matplotlib
+pandas
